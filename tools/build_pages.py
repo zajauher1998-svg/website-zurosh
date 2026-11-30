@@ -6,6 +6,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + os.sep
 EMAIL = 'support@zurosh.com'
 PHONE = '+92 323 2222062'          # shown as written; spaces are stripped for the tel: link
 ADDRESS = 'Office-3, 2nd Floor, Galaxy Mall, Airport Road, Lahore'
+SITE = 'https://zurosh.com/'
 MAP_URL = 'https://www.google.com/maps/search/?api=1&amp;query=Galaxy+Mall+Airport+Road+Lahore'
 
 ICON = {
@@ -26,7 +27,23 @@ ICON = {
 }
 CHEV = '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
-def head(title, desc):
+ORG_LD = '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"https://zurosh.com/#org",
+"name":"Zurosh Enterprises","alternateName":"Zurosh","url":"https://zurosh.com/",
+"logo":"https://zurosh.com/assets/img/zurosh-logo-512.png",
+"description":"Telecom infrastructure and construction company in Pakistan: FTTH networks, GSM tower infrastructure, telecom consultancy, residential and commercial construction.",
+"email":"support@zurosh.com","telephone":"+923232222062",
+"address":{"@type":"PostalAddress","streetAddress":"Office-3, 2nd Floor, Galaxy Mall, Airport Road","addressLocality":"Lahore","addressCountry":"PK"},
+"founder":{"@type":"Person","name":"Zulfiqar Ali","jobTitle":"CEO"},
+"areaServed":"PK"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Zurosh Enterprises","alternateName":"Zurosh","url":"https://zurosh.com/"}
+</script>'''
+
+def head(title, desc, fname='index.html'):
+    url = SITE + ('' if fname == 'index.html' else fname)
+    ld = ORG_LD if fname == 'index.html' else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +52,21 @@ def head(title, desc):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#15284A">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zurosh Enterprises">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -143,7 +174,7 @@ def page(fname, title, desc, current, body, body_class='', three=False):
         scripts += '<script src="assets/vendor/three.min.js"></script>\n<script src="assets/js/pixel-stage.js"></script>\n'
     scripts += '<script src="assets/js/main.js"></script>'
     cls = f' class="{body_class}"' if body_class else ''
-    html = f'''{head(title, desc)}
+    html = f'''{head(title, desc, fname)}
 <body{cls}>
 {header(current)}
 {body}
@@ -704,7 +735,7 @@ team = f'''<main id="main">
 {cta('Join Our Team', 'We are always interested in hearing from experienced engineers and project professionals. Send your CV to ' + EMAIL + '.')}
 </main>'''
 page('team.html', 'Our Team | Zurosh Enterprises',
-     'Meet the leadership and specialist teams of Zurosh Enterprises across the Telecom and Construction divisions.',
+     'Meet the leadership of Zurosh Enterprises, a telecom infrastructure and construction company led by CEO Zulfiqar Ali.',
      'team', team)
 
 # =========================================================================== CONTACT
